@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REGENERATE - Beauty & Social Integration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-bg': '#F7F3EB',
+                        'brand-navy': '#0B132B',
+                        'brand-gold': '#C8A97E',
+                        'brand-text': '#333333'
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif JP"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F3EB;
+            font-family: 'Noto Serif JP', serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* 縦書き用クラス */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+        }
+
+        /* 重なった紙のようなカードデザイン */
+        .paper-card {
+            background: #ffffff;
+            position: relative;
+            z-index: 10;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        .paper-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #ffffff;
+            z-index: -1;
+            transform: rotate(-3deg) scale(1.02);
+            border: 1px solid #eaeaea;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        .paper-card-right::before {
+            transform: rotate(3deg) scale(1.02);
+        }
+
+        /* 動画の背景をサイトに馴染ませるためのブレンドモード */
+        .video-blend {
+            mix-blend-mode: multiply;
+            filter: contrast(1.1) brightness(1.05);
+        }
+
+        /* スムーズなスクロール用 */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="fixed top-0 left-0 h-full w-10 md:w-16 bg-brand-navy z-50 text-white flex flex-col justify-end pb-12 items-center">
+        <p class="vertical-text text-xs md:text-sm tracking-[0.3em] opacity-80">内なる輝きがひらく</p>
+    </div>
+    <div class="fixed top-0 right-0 h-full w-10 md:w-16 bg-brand-navy z-50 text-white flex flex-col justify-end pb-12 items-center gap-6">
+        <span class="text-xs opacity-80 cursor-pointer hover:opacity-100">Fb</span>
+        <span class="text-xs opacity-80 cursor-pointer hover:opacity-100">Tw</span>
+        <span class="text-xs opacity-80 cursor-pointer hover:opacity-100">In</span>
+    </div>
+
+    <header class="fixed top-0 left-16 right-16 z-40 p-6 flex justify-between items-start bg-gradient-to-b from-brand-bg via-brand-bg/80 to-transparent">
+        <div class="absolute left-1/2 -translate-x-1/2 text-center">
+            <svg class="w-8 h-8 mx-auto mb-2 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+            <h1 class="text-2xl tracking-[0.2em] font-semibold text-brand-text">REGENERATE</h1>
+            <p class="text-[10px] tracking-widest text-gray-500 mt-1">Beauty & Social Integration</p>
+        </div>
+        <nav class="ml-auto hidden lg:flex gap-8 text-sm tracking-wider font-light mt-2">
+            <a href="#" class="hover:text-brand-gold transition">ABOUT</a>
+            <a href="#" class="hover:text-brand-gold transition">SUPPORT</a>
+            <a href="#" class="hover:text-brand-gold transition">PROGRAMS</a>
+            <a href="#" class="hover:text-brand-gold transition">CONTACT</a>
+        </nav>
+    </header>
+
+    <main id="scroll-container" class="relative mx-10 md:mx-16" style="height: 600vh;">
+        
+        <div class="sticky top-0 h-screen w-full overflow-hidden flex justify-center items-center -z-10">
+            <video id="flower-video" src="Firefly ゆっくりと花が開花する動画 316695.mp4" class="w-full h-full object-cover max-w-5xl video-blend" muted playsinline></video>
+        </div>
+
+        <div class="absolute top-0 left-0 w-full z-10">
+            
+            <section class="h-screen flex items-center justify-center relative">
+                <div class="absolute right-[10%] md:right-[20%] top-[30%] text-brand-text">
+                    <h2 class="vertical-text text-3xl md:text-5xl tracking-[0.5em] font-light leading-relaxed">
+                        内なる輝きが、<br>今ひらく。
+                    </h2>
+                </div>
+                <div class="absolute right-[10%] md:right-[25%] bottom-[20%] text-right space-y-2 opacity-90">
+                    <p class="text-base md:text-lg tracking-widest font-light">一瞬の変容が、社会へ踏み出す勇気になる。</p>
+                    <p class="text-sm md:text-base tracking-wider font-light text-gray-600">17歳の社会起業家が提唱する、美容と自己の再統合。</p>
+                </div>
+            </section>
+
+            <section class="h-screen flex items-center px-8 md:px-24">
+                <div class="paper-card p-8 md:p-12 max-w-md">
+                    <div class="flex justify-center mb-6">
+                        <div class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        </div>
+                    </div>
+                    <h3 class="text-xl md:text-2xl text-center tracking-widest mb-6 pb-4 border-b border-gray-200">MINDFUL BEAUTY</h3>
+                    <div class="space-y-4 text-sm md:text-base leading-loose font-light text-gray-700">
+                        <p>ハサミが入る音、自分を見つめる時間。</p>
+                        <p>鏡に映る自分を肯定できた時、社会との境界線は消えていく。</p>
+                        <p>私たちは、美容を「心を整える儀式」として再定義します。</p>
+                    </div>
+                    <div class="mt-8 text-center">
+                        <button class="bg-gradient-to-r from-[#D4AF37] to-[#AA8036] text-white px-8 py-2 rounded shadow-md tracking-wider text-sm hover:opacity-90 transition">詳細を見る</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="h-screen flex items-center justify-end px-8 md:px-24 mt-32">
+                <div class="paper-card paper-card-right p-8 md:p-12 max-w-lg">
+                    <div class="flex justify-center mb-6">
+                        <div class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        </div>
+                    </div>
+                    <h3 class="text-xl md:text-2xl text-center tracking-widest mb-6 pb-4 border-b border-gray-200">SOCIAL STEPPING STONES</h3>
+                    <ul class="space-y-6 text-sm md:text-base font-light text-gray-700">
+                        <li class="flex flex-col">
+                            <strong class="tracking-widest text-brand-gold mb-1">Awakening（覚醒）</strong>
+                            <span>プロによる施術と、施術前の対話を通じた自己の再発見。</span>
+                        </li>
+                        <li class="flex flex-col">
+                            <strong class="tracking-widest text-brand-gold mb-1">Resilience（回復）</strong>
+                            <span>翌日から自分の手を動かし、自信を維持するための技術習得。</span>
+                        </li>
+                        <li class="flex flex-col">
+                            <strong class="tracking-widest text-brand-gold mb-1">Connection（共生）</strong>
+                            <span>フリースクール等と連携し、新しい自分でコミュニティへ戻る。</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="h-screen flex items-center justify-center px-8 text-center mt-32">
+                <div class="max-w-3xl bg-brand-bg/80 backdrop-blur-sm p-12 rounded-lg">
+                    <h3 class="text-2xl md:text-4xl tracking-[0.2em] mb-8 font-light text-brand-navy">境界線を溶かす、一筋の光。</h3>
+                    <p class="text-base md:text-lg leading-loose font-light text-gray-800">
+                        「ひきこもり」という言葉で隠されていた可能性を、美容の力で解放したい。<br>
+                        東京都SBP認定を受け、学会の知見を借りながら、僕は美容の新しい未来を創ります。
+                    </p>
+                </div>
+            </section>
+
+            <section class="h-[80vh] flex items-center justify-center px-8 mt-12 mb-32">
+                <div class="text-center max-w-2xl border-t border-b border-brand-gold/30 py-16">
+                    <h3 class="text-xl md:text-2xl tracking-[0.3em] mb-6 text-brand-gold">共鳴する、新たな支援の形。</h3>
+                    <p class="text-sm md:text-base leading-loose font-light text-gray-700 mb-8">
+                        美容の価値を、ファッションから「インフラ」へ。<br>
+                        産学連携を通じて、エビデンスに基づいた社会復帰モデルを構築します。
+                    </p>
+                    <a href="#" class="text-sm tracking-widest border-b border-brand-navy pb-1 hover:text-brand-gold hover:border-brand-gold transition">パートナーシップについて</a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="bg-brand-navy text-white text-center py-8 ml-10 mr-10 md:ml-16 md:mr-16">
+        <p class="text-xs tracking-widest font-light opacity-60">&copy; 2026 REGENERATE. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const video = document.getElementById('flower-video');
+            const scrollContainer = document.getElementById('scroll-container');
+            
+            // 動画の自動再生を止め、初期位置を0にする
+            video.pause();
+            video.currentTime = 0;
+
+            let isIntersecting = false;
+
+            // Intersection Observerで、コンテナが画面内にあるか監視
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    isIntersecting = entry.isIntersecting;
+                    if (isIntersecting) {
+                        // 画面に入ったらスクロールの計算をリクエスト
+                        window.requestAnimationFrame(syncVideoWithScroll);
+                    }
+                });
+            }, { root: null, threshold: 0 });
+
+            observer.observe(scrollContainer);
+
+            function syncVideoWithScroll() {
+                if (!isIntersecting) return;
+
+                // スクロールコンテナの相対的な位置を取得
+                const rect = scrollContainer.getBoundingClientRect();
+                
+                // コンテナの上部が画面上部に到達してからの距離
+                const scrollDistance = -rect.top;
+                
+                // スクロール可能な最大距離 (コンテナの高さ - 画面の高さ)
+                const maxScroll = rect.height - window.innerHeight;
+
+                // 進捗率 (0.0 から 1.0)
+                let progress = scrollDistance / maxScroll;
+                
+                // 上下にスクロールしすぎた場合の制限 (0〜1の間にクランプ)
+                progress = Math.max(0, Math.min(1, progress));
+
+                // 動画の長さが取得できていれば時間を更新
+                if (!isNaN(video.duration) && video.duration > 0) {
+                    // スムーズさを出すためにrequestAnimationFrame内でcurrentTimeを更新
+                    video.currentTime = progress * video.duration;
+                }
+
+                // 次のフレームでも同期を続ける
+                window.requestAnimationFrame(syncVideoWithScroll);
+            }
+        });
+    </script>
+</body>
+</html>
